@@ -323,8 +323,6 @@ export default function Home() {
         </motion.div>
       </section>
 
-      <ContactUs />
-
       {/* Stats Section */}
       <section className="py-24 bg-primary text-white relative z-10 border-t border-white/5">
         <div className="container mx-auto px-4 md:px-8">
@@ -346,6 +344,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ContactUs />
     </div>
   );
 }
