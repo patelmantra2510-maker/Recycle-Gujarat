@@ -4,29 +4,41 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 
-const queryClient = new QueryClient();
+import { Navbar } from '@/components/Navbar';
+import { Footer } from '@/components/Footer';
+import { Chatbot } from '@/components/Chatbot';
+import { ScrollToTop } from '@/components/ScrollToTop';
 
-function Home() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">
-          Replit Agent is building...
-        </h1>
-        <p className="mt-2 text-sm text-gray-600">
-          Your app will appear here once it's ready.
-        </p>
-      </div>
-    </div>
-  );
-}
+import Home from '@/pages/Home';
+import WasteGuide from '@/pages/WasteGuide';
+import Schemes from '@/pages/Schemes';
+import MapPage from '@/pages/Map';
+import StartBusiness from '@/pages/StartBusiness';
+import Tools from '@/pages/Tools';
+import Stories from '@/pages/Stories';
+
+const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <div className="flex flex-col min-h-screen">
+      <ScrollToTop />
+      <Navbar />
+      <main className="flex-1 w-full">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/waste-guide" component={WasteGuide} />
+          <Route path="/schemes" component={Schemes} />
+          <Route path="/map" component={MapPage} />
+          <Route path="/start-business" component={StartBusiness} />
+          <Route path="/tools" component={Tools} />
+          <Route path="/stories" component={Stories} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+      <Footer />
+      <Chatbot />
+    </div>
   );
 }
 
