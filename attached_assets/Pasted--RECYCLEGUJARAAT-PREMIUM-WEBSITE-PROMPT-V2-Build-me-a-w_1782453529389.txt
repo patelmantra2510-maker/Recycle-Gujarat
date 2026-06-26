@@ -1,0 +1,260 @@
+==== RECYCLEGUJARAAT — PREMIUM WEBSITE PROMPT V2 ====
+
+Build me a world-class, visually breathtaking, fully interactive social impact website called "RecycleGujaraат". This must look like a premium product — not a student project. It should make judges stop and stare the moment it loads. Think the design quality of Apple.com or Linear.app but themed around waste recycling and Gujarat, India.
+
+━━━ BRAND IDENTITY & LOGO ━━━
+
+Create an SVG logo directly in the navbar with these exact specifications:
+- An abstract recycling symbol made of 3 curved arrows forming a triangle, but styled as a LEAF shape — the arrows are made of flowing leaf-vein lines
+- Inside the triangle sits a small stylized "G" for Gujarat
+- To the right of the symbol: the text "Recycle" in bold weight and "Gujarat" in thin/light weight, stacked or inline
+- Color: The logo uses a gradient stroke going from deep forest green (#0F6E56) to bright teal (#1D9E75)
+- The leaf-arrow symbol should have a subtle rotation animation on hover — it spins slowly like a recycling wheel
+- Add a small glowing dot (teal, pulsing) next to the logo to signal "live data"
+
+━━━ GLOBAL DESIGN SYSTEM ━━━
+
+Typography:
+- Import Google Fonts: "Plus Jakarta Sans" for headings, "Inter" for body
+- Hero heading: 72px bold, tight letter-spacing
+- Section headings: 42px, font-weight 700
+- Body: 16px, line-height 1.7
+
+Color palette:
+- Deep forest green: #0F6E56 (primary)
+- Bright teal: #1D9E75 (accent / CTAs)
+- Lime highlight: #97C459 (highlight accents)
+- Off-white: #F8FAF9 (page background)
+- Dark charcoal: #1A2E25 (text)
+- Card white: #FFFFFF
+
+Spacing: generous padding (80px sections), cards with 24px border-radius, 16px gaps
+
+Effects allowed:
+- CSS transitions and transforms
+- Scroll-triggered animations using Intersection Observer
+- Canvas or CSS 3D transforms for the hero background
+- Particle or floating element animations
+- Glassmorphism cards (backdrop-filter blur + white/5% fill + 1px white border) on dark sections
+
+━━━ HERO SECTION — THE WOW MOMENT ━━━
+
+The hero must be the most visually impressive part of the website. Implement ALL of the following:
+
+3D ANIMATED BACKGROUND:
+Use an HTML5 Canvas with JavaScript to create a 3D particle field that looks like floating recycling molecules or green glowing particles drifting slowly in 3D space. Specifically:
+- Render 120 small glowing green/teal circles (size 2-5px) at random 3D positions (x, y, z)
+- Project them onto 2D canvas using perspective projection (focal length ~500px)
+- Animate them slowly drifting forward toward the viewer (z decreasing), and wrap around when they get too close — creates a deep space / tunnel effect
+- Connect nearby particles (distance < 100px) with thin glowing lines (opacity based on distance)
+- Particles closer to viewer (lower z) appear larger and brighter
+- On mouse move, the entire particle field subtly tilts in the direction of the cursor (parallax)
+- Colors: mix of #1D9E75, #97C459, and #0F6E56 for particles; lines in rgba(29,158,117,0.3)
+- Canvas fills 100% of hero height (100vh), sits behind all text
+
+FLOATING 3D ELEMENTS (CSS):
+Layer on top of the canvas these floating elements using CSS animation (keyframes, transform: translateY + rotateX + rotateZ):
+- A large semi-transparent 3D cube outline (border only, no fill) slowly rotating in the top-right — colored teal, made with CSS 3D transforms (transform-style: preserve-3d)
+- 3 floating leaf shapes (SVG) at different sizes, gently bobbing up and down at different speeds and phases
+- A glowing ring (circle border, teal glow using box-shadow) slowly pulsing scale from 1 to 1.05 and back
+
+HERO TEXT CONTENT:
+- Pre-heading badge: a small pill badge saying "Gujarat's #1 Recycling Portal" with a green dot pulsing next to it
+- Main heading (two lines):
+  Line 1: "Turn Waste" (white)
+  Line 2: "Into Wealth." (teal gradient text using background-clip: text)
+- Subheading: "India generates 62 million tonnes of waste every year. Gujarat is leading the change. Join the revolution."
+- Two CTA buttons side by side:
+  Button 1 (filled teal): "Explore Schemes" — links to schemes page
+  Button 2 (outline white): "Take the Quiz" — links to tools page
+- Animate the heading in: each word slides up from below with opacity 0 to 1, staggered 100ms apart
+
+LIVE WASTE COUNTER (below hero text):
+A dark glassmorphism card (backdrop-blur, semi-transparent dark bg, teal border) showing:
+- Label: "India has generated"
+- Giant counter number (60px, bold, teal) auto-incrementing every second
+- Unit: "kg of waste since you opened this page"
+- Below that: a thin teal progress bar that fills slowly representing daily quota
+- Small note: "Based on 160,000 MT/day = 1.85 kg/sec"
+Counter must start at 0 and tick up by 1.85 every second using setInterval in JavaScript
+
+━━━ NAVBAR ━━━
+
+- Fixed sticky top, starts transparent over hero, transitions to white/95% with blur on scroll (backdrop-filter)
+- Logo on the left (as described above)
+- Nav links centered: Home, Waste Guide, Schemes, Gujarat Map, Start Business, Tools, Stories
+- Right side: a "Chat with us" button (teal filled, rounded) that opens the chatbot
+- On mobile: hamburger menu that slides in a full-screen overlay menu with large links
+- Active page link has a teal underline indicator
+
+━━━ ANIMATED STAT SECTION (below hero) ━━━
+
+4 glassmorphism stat cards on a deep green background section:
+- "$13.6 Billion" — India waste management market 2025
+- "62 Million MT" — waste generated in India per year
+- "Only 28%" — of waste scientifically processed
+- "6x More Jobs" — recycling creates vs non-recycling industries
+Each number animates (counts up) when it scrolls into view using Intersection Observer.
+Cards have: icon top-left, large number, label, and a subtle teal bottom border accent.
+
+━━━ PAGE 2: WASTE TYPE GUIDE ━━━
+
+Page background: off-white (#F8FAF9)
+Section heading with scroll-in animation.
+5 large interactive flip cards (CSS 3D flip on hover, front shows category icon + name, back shows details):
+- Green card: Wet Waste — kitchen scraps, food, leaves. Green bin. Compost it.
+- Blue card: Dry Recyclable Waste — paper, plastic, metal, glass. Blue bin. EPR-covered from 2026.
+- Yellow card: E-Waste — phones, laptops, batteries. GIDC e-waste centers. 1.75M MT generated in India in 2023-24, up 73% in 5 years.
+- Red card: Hazardous Waste — medicines, chemicals, diapers. Red bin. Separate handling required.
+- Grey card: Construction Debris — concrete, bricks. C&D recycling plants. India generates 530 million tonnes/year.
+
+Below cards: a "Did You Know?" ticker — a horizontal scrolling marquee of 8 recycling facts:
+"1 tonne of recycled paper saves 17 trees" | "Recycling creates 6x more jobs" | "India e-waste rose 73% in 5 years" | "Only 28% of India's waste is processed" | "Surat achieves 100% waste processing" | "Gujarat reclaimed 902 acres through waste remediation" | "₹1,500 crore government fund for recycling startups" | "Ahmedabad is India's #1 cleanest city 2024-25"
+
+━━━ PAGE 3: GOVERNMENT SCHEMES ━━━
+
+Dark forest green (#0F6E56) page background for contrast.
+Section intro: "Gujarat and India's government has made waste recycling one of the most subsidised sectors in 2025-26. Here's everything available to you."
+
+Cards in a masonry or 2-column grid layout, each card white with hover: lift + teal left border accent. Include ALL 10 schemes:
+
+1. National Critical Mineral Recycling Incentive Scheme — ₹1,500 crore fund | 20% Capex subsidy | Up to ₹25 crore per startup | Targets lithium, cobalt, nickel | Governed by: Union Cabinet
+2. MSME Circular Economy Scheme — 25% capital subsidy on machinery | Max ₹12.5 lakh for ₹50 lakh projects | Needs Udyam registration | Governed by: Ministry of MSME
+3. Extended Producer Responsibility (EPR) 2026 — Covers plastic, e-waste, non-ferrous metals, glass | 70% rigid plastic recycling target | QR code traceability on all output | From: April 1, 2026
+4. Swachh Bharat Mission 2.0 — Mandatory 3-bin segregation | Waste-to-energy mandate | ₹15,000 crore allocated in 2025 | Governed by: MoHUA
+5. Solid Waste Management Bill 2025 — Introduced Rajya Sabha Dec 2025 | First unified waste statute in India | Mandatory for municipalities
+6. GIDC Land Allotment (Gujarat-specific) — Concessional land for recycling units | 239 industrial estates | Online at gidc.gujarat.gov.in | 3-category pricing under Gujarat Industrial Policy 2020
+7. Nirmal Gujarat 2.0 — ₹75 crore allocated | 273 lakh MT legacy waste processed | 902 acres of land reclaimed | Target: 100% remediation
+8. Startup Gujarat Scheme — ₹30 lakh grant | ₹20,000/month sustenance allowance for 1 year | 100% stamp duty reimbursement on land lease | Interest subsidy up to 9%
+9. Waste to Wealth Mission (PM-STIAC) — Technology-driven waste-to-resource initiative | Supports Smart Cities and Swachh Bharat | Invest India partnership
+10. Plastic Park Scheme — Ministry of Chemicals & Fertilizers | Plots at 30-50% below standard rates | Shared infrastructure (ETP, testing labs) | Locations: Tamot MP, Tinsukia Assam
+
+Gujarat highlight banner between cards:
+A teal full-width banner: "Gujarat leads India — Ahmedabad ranked #1 cleanest city, Surat #2 in Swachh Survekshan 2024-25. Gujarat processed 273 lakh MT of legacy waste — more than any other major state."
+
+━━━ PAGE 4: GUJARAT RECYCLING MAP ━━━
+
+Split layout: left side has filter buttons and info, right side has Google Maps embed.
+Filter buttons (toggle active state with teal highlight): All | E-Waste | Plastic | Paper | Hazardous | GIDC Estates
+Embed Google Maps iframe for Gujarat showing recycling centers in Ahmedabad, Surat, Vadodara, Rajkot, Gandhinagar.
+Below map: "Suggest a Center" card with form fields: Center Name, Address, City (dropdown: Ahmedabad / Surat / Vadodara / Rajkot / Gandhinagar / Other), Waste Type, Your Contact Email, and a Submit button.
+
+━━━ PAGE 5: START A RECYCLING BUSINESS ━━━
+
+Background: off-white. Left side: vertical step timeline. Right side: content for active step.
+8 steps in the timeline with icons, alternating teal/green active states:
+Step 1 — Choose Waste Type (icon: layers) — Plastic / E-Waste / Paper / Construction / Organic — each has different startup costs and license needs
+Step 2 — Register as MSME (icon: certificate) — Udyam portal registration, free, unlocks all government subsidies
+Step 3 — Apply for GIDC Land (icon: map-pin) — gidc.gujarat.gov.in, 3-category pricing, concessional rate for recycling units
+Step 4 — Get CPCB + SPCB Approvals (icon: shield-check) — CTE (Consent to Establish) and CTO (Consent to Operate), mandatory
+Step 5 — EPR Authorization (icon: recycle) — Register on CPCB portal if dealing with plastic/e-waste producers
+Step 6 — Apply for Subsidies (icon: currency-rupee) — MSME scheme + Startup Gujarat + Critical Mineral scheme, can combine
+Step 7 — Set Up Plant (icon: building-factory) — Min 500 sqm to 2000 sqm depending on capacity and waste type
+Step 8 — Start EPR Credit Trading (icon: trending-up) — Register output on CPCB portal, sell EPR credits to brands = recurring revenue
+
+"Startup Cost Snapshot" section — 3 cards:
+- Plastic Recycling: ₹5–25 lakh setup | ₹1–3 lakh/month profit
+- E-Waste Recycling: ₹15–50 lakh setup | High margin from critical mineral recovery
+- Construction Waste: ₹20–50 lakh setup | ₹5–10 lakh/month revenue
+
+Success Story cards at bottom (3 cards with photo placeholder, company name, what they do, one key achievement):
+- Scrapji — Thane, Maharashtra — 1,300+ customers, 2,000+ pickups, ₹11 lakh first-year revenue
+- Recykal — Hyderabad — AI-powered waste platform, connects waste to industrial buyers
+- Phool.co — Kanpur — Converts 800M MT of temple flower waste into incense and fertilizer
+
+━━━ PAGE 6: INTERACTIVE TOOLS ━━━
+
+Dark background (#1A2E25) for contrast. Three tool cards, full-width stacked.
+
+TOOL 1 — WASTE IMPACT CALCULATOR:
+Input fields (styled as pill-shaped inputs):
+- Household size (slider: 1-10 people)
+- City (dropdown: Ahmedabad / Surat / Vadodara / Rajkot / Other Gujarat)
+- Lifestyle (3 toggle buttons: Minimal / Average / Heavy)
+On clicking "Calculate My Impact":
+Animate in 4 result cards:
+- Kg of waste generated per year (approx 0.7 kg/person/day × 365 × people)
+- Trees equivalent (1 tonne paper waste = 17 trees at risk)
+- Recyclable portion (35% of total)
+- CO2 equivalent saved if recycled
+
+TOOL 2 — SUBSIDY ELIGIBILITY CHECKER:
+4-step wizard UI (show one step at a time, progress bar at top):
+Step 1: "Are you based in Gujarat?" — Yes / No / Planning to move
+Step 2: "What type of recycling?" — Plastic / E-Waste / Paper / Construction Debris / Organic / Not sure yet
+Step 3: "Estimated investment?" — Under ₹10L / ₹10L–₹50L / ₹50L–₹1Cr / Above ₹1Cr
+Step 4: "MSME registered?" — Yes / No / Will register now
+Result page: Personalized card list showing matched schemes with names, key benefits, eligibility match percentage (visual bar), and "Apply Now" links. If not in Gujarat, show central schemes only.
+
+TOOL 3 — WASTE SEGREGATION QUIZ:
+One question at a time, large card UI, 4 answer options as clickable tiles.
+Questions:
+Q1: "Where does a used pizza box go?" → A) Green Bin B) Blue Bin C) Red Bin D) Trash → Answer: Blue bin (dry waste), but if heavily soiled, green
+Q2: "What bin does a dead mobile phone belong to?" → A) Yellow E-Waste B) Blue Bin C) Red Bin D) Green Bin → Answer: Yellow/E-Waste
+Q3: "Can a plastic carry bag be recycled?" → A) Yes always B) No never C) Only if clean D) Depends on type → Answer: Depends on type — EPR covers it from 2026
+Q4: "Where do expired medicines go?" → A) Flush down drain B) Green Bin C) Red Hazardous Bin D) Blue Bin → Answer: Red — domestic hazardous
+Q5: "Where does wet kitchen waste go?" → A) Red Bin B) Blue Bin C) Green Bin D) Any bin → Answer: Green bin — wet/biodegradable
+After each answer: show correct/wrong with a short explanation.
+Final score screen with animated emoji or icon:
+5/5: "Waste Hero! Gujarat needs more people like you."
+3-4/5: "Almost there! A little more learning and you'll ace it."
+0-2/5: "Time to learn! Explore our Waste Guide page."
+Retake button that resets the quiz.
+
+━━━ PAGE 7: SUCCESS STORIES ━━━
+
+Light background. Headline: "Proof That Recycling Works"
+6 story cards in a 3-column grid. Each card: icon, title, one-line description, a bold achievement stat, teal tag for category.
+- Ahmedabad #1 — India's cleanest city, Swachh Survekshan 2024-25, first time ever
+- Surat 100% Processing — Achieves 100% municipal solid waste processing, consistently #2 in India
+- Gujarat 902 Acres — Reclaimed from legacy waste sites under Nirmal Gujarat 2.0
+- Scrapji — ₹11 lakh first-year revenue, 1,300+ customers, Dinesh Karthik as brand ambassador
+- Phool.co — 800M MT temple flowers diverted from Ganga daily, employs 1,000+ women
+- Recykal — AI waste platform, connects informal sector to industrial buyers across India
+
+Below stories: a student callout section with teal background:
+"You're a student in Gujarat. The government offers ₹30 lakh grants, ₹20,000/month allowance, and subsidised land to start your own recycling venture. The only thing missing is you."
+Two buttons: "Check My Eligibility →" and "Read the Startup Guide →"
+
+━━━ CHATBOT INTEGRATION ━━━
+
+Place a floating chatbot launcher button in the bottom-right corner:
+- A teal circle button with a chat icon and a small pulsing dot
+- On click, opens a chat panel (slide up animation) with the header "RecycleGujaraат Assistant"
+- Pre-loaded with 6 quick-reply chips: "Waste segregation help", "Find recycling center", "Government schemes", "Start a business", "EPR rules", "Quiz me!"
+The chatbot embed code placeholder should be: 
+Place this comment in the HTML so it is easy to find and replace with the actual Noupe embed script.
+
+Train the chatbot with this knowledge:
+CITIZEN: "Where do I throw old electronics?" → "Gujarat has GIDC-approved e-waste centers in Ahmedabad, Surat, Vadodara, Rajkot, and Gandhinagar. Check our Gujarat Map page for the nearest one. E-waste includes phones, laptops, cables, and batteries — never put them in regular bins as they contain toxic metals."
+CITIZEN: "Is plastic bag recyclable?" → "It depends on the type. Hard plastics (PET, HDPE) are recyclable in dry/blue bins. Thin carry bags are trickier — from April 2026, Extended Producer Responsibility (EPR) rules mandate producers collect and recycle them. For now, return them to store drop-off points where available."
+CITIZEN: "What is the 3-bin system?" → "Under India's Solid Waste Management Rules 2016, every household must use 3 bins: Green = wet/biodegradable waste (kitchen scraps, food, leaves). Blue = dry recyclable waste (paper, clean plastic, glass, metal). Red = domestic hazardous waste (batteries, medicines, diapers, chemicals)."
+CITIZEN: "Which is the cleanest city in Gujarat?" → "Ahmedabad became India's #1 cleanest city in Swachh Survekshan 2024-25 — the first time it topped the chart. Surat is ranked #2, and Rajkot also features in the top 10. Gujarat is the leading state in legacy waste disposal, having processed 273 lakh MT."
+ENTREPRENEUR: "How do I start a recycling business in Gujarat?" → "Here's the 8-step path: 1) Choose your waste type 2) Register as MSME on Udyam portal 3) Apply for GIDC land at gidc.gujarat.gov.in 4) Get CPCB Authorization and SPCB CTE 5) Get EPR Authorization if dealing with producers 6) Apply for subsidies (MSME scheme, Startup Gujarat, Critical Mineral scheme) 7) Set up plant (500-2000 sqm) 8) Register on CPCB portal and start EPR credit trading."
+ENTREPRENEUR: "What is GIDC?" → "GIDC is the Gujarat Industrial Development Corporation — it manages 239 industrial estates across Gujarat and provides concessional land rates specifically for recycling and waste management units. You can apply online at gidc.gujarat.gov.in. Land pricing follows 3 categories based on the development level of the taluka."
+ENTREPRENEUR: "What subsidy can I get?" → "In Gujarat you can combine multiple schemes: MSME Circular Economy Scheme (25% capital subsidy on machinery, max ₹12.5 lakh), Startup Gujarat (₹30 lakh grant + ₹20,000/month for 1 year + 100% stamp duty reimbursement), and the National Critical Mineral Recycling Scheme (up to ₹25 crore for e-waste startups). Together these can cut your startup cost by 25-50%."
+STUDENT: "What is EPR for my assignment?" → "EPR stands for Extended Producer Responsibility. It's a policy under which the companies that manufacture or import products (like plastic packaging or electronics) are legally responsible for collecting and recycling those products at end-of-life. In India, EPR rules were expanded from April 2026 to cover plastics, e-waste, non-ferrous metals, and glass. The idea is that the polluter pays — not the municipality."
+STUDENT: "What percentage of India's waste is recycled?" → "As of the latest CPCB data, only about 28% of India's municipal solid waste is scientifically processed or treated. The remaining 72% either goes to landfills or is improperly dumped. India generates approximately 160,000 tonnes of solid waste per day across its cities."
+
+━━━ FOOTER ━━━
+
+Dark forest green footer (#0F6E56).
+4 columns:
+- Col 1: Logo + tagline "Turn Waste Into Wealth" + "A social impact project for a cleaner Gujarat"
+- Col 2: Quick Links — all 7 pages
+- Col 3: Government Portals — gidc.gujarat.gov.in, startup.gujarat.gov.in, swachhsurvekshan.gov.in, cpcb.nic.in, investindia.gov.in
+- Col 4: Key Facts — 3 bullet stats with teal icons
+Bottom bar: "Built with purpose for a cleaner Gujarat | Data sourced from CPCB, GIDC, MoHUA, Swachh Survekshan 2024-25"
+
+━━━ PERFORMANCE & TECHNICAL ━━━
+
+- All JavaScript must be vanilla JS only (no jQuery) — Lovable can use React if needed
+- Canvas particle animation must run at 60fps — use requestAnimationFrame not setInterval for the animation loop
+- Scroll animations: use IntersectionObserver API with threshold 0.2
+- The live waste counter uses setInterval(fn, 1000) adding 1.85 each tick, displayed with toLocaleString() formatting
+- All images: use placeholder divs with green gradient backgrounds if real images are unavailable — NO broken image icons
+- Mobile: hamburger menu, single-column cards, hero font size 40px on mobile, canvas animation simplified to 60 particles on mobile
+- No lorem ipsum anywhere — every word is real content from this prompt
+
+==== END OF PROMPT ====
+This website represents Gujarat's commitment to a circular economy. Every feature, every data point, every interaction should make a visitor feel that recycling is not just necessary — it is the biggest opportunity of their generation.

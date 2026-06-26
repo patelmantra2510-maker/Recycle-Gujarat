@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "RecycleGujarat"
+version = "1.0.0"
+id = "artifacts/recycle-gujarat"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23976
+
+[services.development]
+run = "pnpm --filter @workspace/recycle-gujarat run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/recycle-gujarat", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/recycle-gujarat/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23976"
+BASE_PATH = "/"
