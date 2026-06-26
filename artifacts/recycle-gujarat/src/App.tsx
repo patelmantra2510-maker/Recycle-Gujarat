@@ -6,6 +6,7 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { ContactUs } from '@/components/ContactUs';
 import { ScrollToTop } from '@/components/ScrollToTop';
 
 import Home from '@/pages/Home';
@@ -35,6 +36,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </main>
+      <ContactUs />
       <Footer />
     </div>
   );

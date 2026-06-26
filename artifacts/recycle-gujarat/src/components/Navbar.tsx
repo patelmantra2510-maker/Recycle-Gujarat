@@ -68,6 +68,19 @@ export function Navbar() {
             ))}
           </nav>
 
+          <div className="hidden lg:flex">
+            <button
+              onClick={() => {
+                const el = document.getElementById('contact-us');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="bg-accent text-white px-5 py-2.5 rounded-full font-medium text-sm hover:bg-primary transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200"
+              data-testid="button-contact-us"
+            >
+              Contact Us
+            </button>
+          </div>
+
           <button className="lg:hidden z-50 p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>

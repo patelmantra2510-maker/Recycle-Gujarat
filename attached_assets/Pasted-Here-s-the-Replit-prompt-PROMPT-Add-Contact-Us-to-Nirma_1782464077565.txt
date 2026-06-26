@@ -1,0 +1,116 @@
+Here's the Replit prompt:
+
+---
+
+**PROMPT — Add "Contact Us" to Nirmal Gujarat Website**
+
+Add a "Contact Us" feature to the existing Nirmal Gujarat website with the following exact specifications:
+
+---
+
+**NAVBAR BUTTON**
+
+The existing "Contact Us" button already in the navbar should:
+- On click, smoothly scroll down to the Contact Us section at the bottom of the page (just above the footer)
+- Button style: teal filled, rounded, same as existing navbar CTA style
+
+---
+
+**CONTACT US SECTION**
+
+Add a new full-width section just above the footer with:
+
+- Background: dark forest green `#0F6E56`
+- Section heading: "Get In Touch" — 42px, Plus Jakarta Sans bold, white
+- Subheading: "Have a question about recycling, schemes, or starting your business? We'd love to hear from you."— white, 16px, Inter, opacity 0.85
+- A single centered contact card with glassmorphism styling (backdrop-blur, semi-transparent white/10% fill, 1px white/20% border, 24px border-radius)
+
+---
+
+**INSIDE THE CONTACT CARD**
+
+Three rows of contact info with teal icons on the left:
+
+- 📧 Email: `recyclegujarathelp@gmail.com`
+- 🌍 Website: `Nirmal Gujarat — Gujarat's Recycling Portal`
+- 📍 Location: `Gujarat, India`
+
+---
+
+**EMAIL CLICK BEHAVIOUR**
+
+When the user clicks the email address `recyclegujarathelp@gmail.com`:
+- Open Gmail compose window directly in a new tab using this exact URL format:
+```
+https://mail.google.com/mail/?view=cm&fs=1&to=recyclegujarathelp@gmail.com&su=Query from Nirmal Gujarat Website
+```
+- The email `to` field auto-fills with `recyclegujarathelp@gmail.com`
+- The subject line auto-fills with `Query from Nirmal Gujarat Website`
+- Use `<a href="..." target="_blank">` tag — do NOT use `mailto:` as that opens the default mail app instead of Gmail
+- On hover: email text turns teal, underline appears, cursor becomes pointer
+- Add a small "Open Gmail →" label next to the email in small text (12px, teal, opacity 0.7) so users know it opens Gmail
+
+---
+
+**SEND US A MESSAGE FORM**
+
+Below the contact info, add a simple message form inside the same card:
+
+Form fields:
+- Your Name — text input
+- Your Email — email input  
+- Subject — text input, pre-filled with `Query about Nirmal Gujarat`
+- Message — textarea, 4 rows
+
+Submit button:
+- Label: `Send via Gmail →`
+- Style: teal filled, full width, 14px rounded, Plus Jakarta Sans bold
+- On click: collect the form values and open Gmail compose in a new tab using:
+```
+https://mail.google.com/mail/?view=cm&fs=1&to=recyclegujarathelp@gmail.com&su=SUBJECT_HERE&body=Name: NAME_HERE%0AEmail: EMAIL_HERE%0A%0AMESSAGE_HERE
+```
+- Replace `SUBJECT_HERE`, `NAME_HERE`, `EMAIL_HERE`, `MESSAGE_HERE` dynamically using JavaScript `encodeURIComponent()`
+- If any field is empty on submit: show a simple inline validation message in red below the empty field saying "This field is required"
+- Do NOT use any backend or form submission library — pure vanilla JavaScript only
+
+---
+
+**INPUT FIELD STYLING**
+
+- Background: `rgba(255,255,255,0.08)`
+- Border: `1px solid rgba(255,255,255,0.2)`
+- Border-radius: 12px
+- Text color: white
+- Placeholder color: `rgba(255,255,255,0.4)`
+- On focus: border color changes to `#1D9E75` teal with a soft glow
+- Padding: 14px 18px
+- Font: Inter, 15px
+
+---
+
+**SCROLL ANIMATION**
+
+The entire contact section should fade and slide up into view using IntersectionObserver (same pattern as the rest of the website) with threshold 0.2.
+
+---
+
+**MOBILE**
+
+- Single column layout on mobile
+- Form fields full width
+- Card padding reduced to 20px on mobile
+- Heading font size 28px on mobile
+
+---
+
+**IMPORTANT NOTES**
+
+- Do NOT use `mailto:` anywhere — always use the Gmail URL method
+- Do NOT add any backend, server, or API — everything is front-end only
+- All text must match the existing website fonts: Plus Jakarta Sans for headings, Inter for body
+- Colors must match existing design system exactly
+- No lorem ipsum — every word is real content as written above
+
+---
+
+Paste this directly into Replit and it will add the complete Contact Us section cleanly to your existing Nirmal Gujarat website.
