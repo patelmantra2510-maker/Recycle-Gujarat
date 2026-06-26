@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ContactUs } from '@/components/ContactUs';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
-import { ArrowRight, Leaf, Zap, BarChart3, Building } from 'lucide-react';
+import { ArrowRight, Leaf, Zap, BarChart3, Building, Mail } from 'lucide-react';
 import { FadeIn } from '@/components/FadeIn';
 
 export default function Home() {
@@ -321,6 +322,36 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
+
+      {/* Get In Touch CTA */}
+      <section className="py-20 bg-white relative z-10">
+        <div className="container mx-auto px-4 md:px-8 text-center">
+          <FadeIn>
+            <div className="inline-flex items-center gap-2 bg-accent/10 text-accent rounded-full px-4 py-1.5 text-sm font-semibold mb-6">
+              <Mail className="w-4 h-4" />
+              We're here to help
+            </div>
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+              Have a question?{' '}
+              <span className="text-accent">Get in touch.</span>
+            </h2>
+            <p className="text-foreground/60 text-lg max-w-xl mx-auto mb-8">
+              Whether it's about recycling, government schemes, or starting your green business — we'd love to hear from you.
+            </p>
+            <button
+              onClick={() => {
+                const el = document.getElementById('contact-us');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="inline-flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-primary transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
+            >
+              Get In Touch <ArrowRight className="w-5 h-5" />
+            </button>
+          </FadeIn>
+        </div>
+      </section>
+
+      <ContactUs />
 
       {/* Stats Section */}
       <section className="py-24 bg-primary text-white relative z-10 border-t border-white/5">
