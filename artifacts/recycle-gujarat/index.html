@@ -22,5 +22,147 @@
     <script type="module" src="/src/main.tsx"></script>
     <!-- Noupe chatbot embed -->
     <script src='https://www.noupe.com/embed/019f03285c21755885f57cfbac430dacba0e.js'></script>
+
+    <!-- Noupe chatbot: hide native launcher, inject custom leaf button -->
+    <style>
+      /* Hide Noupe's native launcher so our custom button is the only CTA */
+      #rg-chat-fab {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 2147483640;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 22px 12px 16px;
+        background: linear-gradient(135deg, #0a5c47 0%, #1D9E75 100%);
+        border-radius: 999px;
+        border: 1.5px solid rgba(255,255,255,0.28);
+        box-shadow: 0 6px 28px rgba(15,110,86,.55), 0 2px 8px rgba(0,0,0,.18);
+        backdrop-filter: blur(10px);
+        cursor: pointer;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        transition: transform .2s ease, box-shadow .2s ease;
+        user-select: none;
+      }
+      #rg-chat-fab:hover {
+        transform: translateY(-3px) scale(1.04);
+        box-shadow: 0 14px 40px rgba(15,110,86,.6), 0 4px 12px rgba(0,0,0,.22);
+      }
+      #rg-chat-fab:active { transform: scale(0.97); }
+      #rg-chat-fab svg { flex-shrink: 0; }
+      /* Pulse dot */
+      #rg-chat-fab .rg-dot {
+        width: 8px; height: 8px;
+        background: #a8ffda;
+        border-radius: 50%;
+        margin-left: 2px;
+        animation: rg-pulse 2s ease-in-out infinite;
+      }
+      @keyframes rg-pulse {
+        0%,100% { opacity:1; transform:scale(1); }
+        50%      { opacity:.5; transform:scale(1.35); }
+      }
+    </style>
+
+    <script>
+    (function () {
+      /* ── Custom leaf launcher button ── */
+      function createFab() {
+        if (document.getElementById('rg-chat-fab')) return;
+        var fab = document.createElement('button');
+        fab.id = 'rg-chat-fab';
+        fab.setAttribute('aria-label', 'Ask AI');
+        fab.innerHTML = [
+          /* Leaf + tree SVG */
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="24" height="24" fill="none">',
+            /* trunk */
+            '<line x1="18" y1="33" x2="18" y2="19" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>',
+            /* right leaf */
+            '<path d="M18 19 C22 13 30 11 30 11 C30 11 28 20 18 19Z" fill="rgba(255,255,255,.95)"/>',
+            /* left leaf */
+            '<path d="M18 19 C14 13 6 11 6 11 C6 11 8 20 18 19Z" fill="rgba(255,255,255,.75)"/>',
+            /* top leaf */
+            '<path d="M18 19 C18 11 24 5 24 5 C24 5 28 13 18 19Z" fill="rgba(255,255,255,.88)"/>',
+          '</svg>',
+          '<span style="color:#fff">Ask AI</span>',
+          '<span class="rg-dot"></span>'
+        ].join('');
+
+        fab.addEventListener('click', function () {
+          /* Try Noupe global API first */
+          if (window.Noupe && typeof window.Noupe.open === 'function') {
+            window.Noupe.open(); return;
+          }
+          if (window.noupe && typeof window.noupe.open === 'function') {
+            window.noupe.open(); return;
+          }
+          /* Fallback: find and click the real Noupe launcher inside the DOM */
+          var all = document.querySelectorAll('*');
+          for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            if (el.id === 'rg-chat-fab') continue;
+            var cs = window.getComputedStyle(el);
+            if (cs.position !== 'fixed') continue;
+            var r = el.getBoundingClientRect();
+            if (r.bottom < window.innerHeight * 0.55) continue;
+            if (r.right  < window.innerWidth  * 0.55) continue;
+            if (r.width < 30 || r.height < 30) continue;
+            el.click(); return;
+          }
+        });
+
+        document.body.appendChild(fab);
+      }
+
+      /* Hide any fixed bottom-right element injected by Noupe (except our fab) */
+      function hideNativeLauncher() {
+        var all = document.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+          var el = all[i];
+          if (el.id === 'rg-chat-fab') continue;
+          if (el.dataset && el.dataset.noupeHidden) continue;
+          var cs = window.getComputedStyle(el);
+          if (cs.position !== 'fixed') continue;
+          var r = el.getBoundingClientRect();
+          /* Noupe launcher lives in bottom-right quadrant */
+          if (r.bottom < window.innerHeight * 0.55) continue;
+          if (r.right  < window.innerWidth  * 0.55) continue;
+          if (r.width < 30 || r.height < 30) continue;
+          /* Check it's not the Replit scroll-to-top arrow (small, top-facing) */
+          if (r.width < 50 && r.height < 50 && el.tagName === 'BUTTON') {
+            /* likely the scroll-to-top — skip */
+            continue;
+          }
+          el.dataset.noupeHidden = '1';
+          el.style.setProperty('opacity', '0', 'important');
+          el.style.setProperty('pointer-events', 'none', 'important');
+          el.style.setProperty('visibility', 'hidden', 'important');
+        }
+      }
+
+      var obs = new MutationObserver(function () {
+        hideNativeLauncher();
+        createFab();
+      });
+
+      function init() {
+        obs.observe(document.body, { childList: true, subtree: true });
+        createFab();
+        [400, 1200, 2500, 5000].forEach(function(t){ setTimeout(hideNativeLauncher, t); });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+    </script>
   </body>
 </html>
