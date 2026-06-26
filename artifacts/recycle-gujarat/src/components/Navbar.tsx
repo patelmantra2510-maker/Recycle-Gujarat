@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import { Menu, X, MessageSquare } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function Navbar() {
@@ -68,13 +68,6 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden lg:flex">
-            <button className="bg-accent text-white px-5 py-2.5 rounded-full font-medium text-sm flex items-center gap-2 hover:bg-primary transition-colors shadow-md hover:shadow-lg transform hover:-translate-y-0.5 duration-200" onClick={() => document.dispatchEvent(new CustomEvent('toggle-chatbot'))}>
-              <MessageSquare className="w-4 h-4" />
-              Chat with us
-            </button>
-          </div>
-
           <button className="lg:hidden z-50 p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -98,10 +91,6 @@ export function Navbar() {
                 </Link>
               ))}
             </nav>
-            <button className="bg-accent text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 mt-auto" onClick={() => { setMobileMenuOpen(false); document.dispatchEvent(new CustomEvent('toggle-chatbot')); }}>
-              <MessageSquare className="w-5 h-5" />
-              Chat with us
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

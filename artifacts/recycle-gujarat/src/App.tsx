@@ -6,7 +6,6 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { Chatbot } from '@/components/Chatbot';
 import { ScrollToTop } from '@/components/ScrollToTop';
 
 import Home from '@/pages/Home';
@@ -37,7 +36,6 @@ function Router() {
         </Switch>
       </main>
       <Footer />
-      <Chatbot />
     </div>
   );
 }
