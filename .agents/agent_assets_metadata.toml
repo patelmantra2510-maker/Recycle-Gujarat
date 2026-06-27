@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "UWCndwYXN8Q1sYOpHUAfx"
+uri = "file://recycle-gujarat.tar.gz"
+type = "unspecified"
+title = "recycle-gujarat.tar.gz"
